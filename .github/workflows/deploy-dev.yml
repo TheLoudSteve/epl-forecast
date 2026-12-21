@@ -116,6 +116,9 @@ jobs:
           echo "✅ Stack doesn't exist - will attempt CREATE changeset"
         fi
 
+    - name: Retire unused CloudWatch metric stream
+      run: bash .github/scripts/retire-metric-stream.sh dev 738138308534 "${{ env.AWS_REGION }}"
+
     - name: Create CloudFormation changeset
       id: changeset
       run: |
